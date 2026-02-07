@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Blood Donation Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card large">
+            <div class="auth-header">
+                <i class="fas fa-heartbeat"></i>
+                <h1>Create Account</h1>
+                <p>Join BloodConnect to save lives</p>
+            </div>
+            
+            <!-- User Type Selection -->
+            <div class="user-type-selector">
+                <button class="user-type-btn active" data-type="donor">
+                    <i class="fas fa-user"></i>
+                    <span>Donor</span>
+                </button>
+                <button class="user-type-btn" data-type="hospital">
+                    <i class="fas fa-hospital"></i>
+                    <span>Hospital</span>
+                </button>
+                <button class="user-type-btn" data-type="bloodbank">
+                    <i class="fas fa-building"></i>
+                    <span>Blood Bank</span>
+                </button>
+            </div>
+
+            <!-- Donor Registration Form -->
+            <form id="donorForm" class="auth-form registration-form active">
+                <h3><i class="fas fa-user-plus"></i> Donor Registration</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="donor_fullName">Full Name *</label>
+                        <input type="text" id="donor_fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donor_email">Email *</label>
+                        <input type="email" id="donor_email" required autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="donor_password">Password *</label>
+                        <input type="password" id="donor_password" required minlength="6" autocomplete="new-password">
+                    </div>
+                    <div class="form-group">
+                        <label for="donor_phone">Phone *</label>
+                        <input type="tel" id="donor_phone" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="donor_dob">Date of Birth *</label>
+                        <input type="date" id="donor_dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donor_gender">Gender *</label>
+                        <select id="donor_gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="donor_bloodGroup">Blood Group *</label>
+                        <select id="donor_bloodGroup" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="donor_weight">Weight (kg) *</label>
+                        <input type="number" id="donor_weight" min="45" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="donor_city">City *</label>
+                    <input type="text" id="donor_city" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="donor_state">State *</label>
+                        <input type="text" id="donor_state" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donor_pincode">Pincode *</label>
+                        <input type="text" id="donor_pincode" required pattern="[0-9]{6}">
+                    </div>
+                </div>
+
+                <div class="alert alert-error" id="donor_error" style="display: none;"></div>
+                <div class="alert alert-success" id="donor_success" style="display: none;"></div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-user-plus"></i> Register as Donor
+                </button>
+            </form>
+
+            <!-- Hospital Registration Form -->
+            <form id="hospitalForm" class="auth-form registration-form">
+                <h3><i class="fas fa-hospital"></i> Hospital Registration</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hospital_name">Hospital Name *</label>
+                        <input type="text" id="hospital_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hospital_regNumber">Registration Number *</label>
+                        <input type="text" id="hospital_regNumber" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hospital_email">Hospital Email *</label>
+                        <input type="email" id="hospital_email" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="hospital_password">Password *</label>
+                        <input type="password" id="hospital_password" required minlength="6" autocomplete="new-password">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hospital_phone">Phone *</label>
+                        <input type="tel" id="hospital_phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hospital_type">Hospital Type *</label>
+                        <select id="hospital_type" required>
+                            <option value="">Select Type</option>
+                            <option value="Government">Government</option>
+                            <option value="Private">Private</option>
+                            <option value="Trust">Trust</option>
+                            <option value="Corporate">Corporate</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="hospital_street">Street Address *</label>
+                    <input type="text" id="hospital_street" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hospital_city">City *</label>
+                        <input type="text" id="hospital_city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hospital_state">State *</label>
+                        <input type="text" id="hospital_state" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hospital_pincode">Pincode *</label>
+                        <input type="text" id="hospital_pincode" required pattern="[0-9]{6}">
+                    </div>
+                    <div class="form-group">
+                        <label for="hospital_contactPerson">Contact Person *</label>
+                        <input type="text" id="hospital_contactPerson" required>
+                    </div>
+                </div>
+
+                <div class="alert alert-error" id="hospital_error" style="display: none;"></div>
+                <div class="alert alert-success" id="hospital_success" style="display: none;"></div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-hospital"></i> Register Hospital
+                </button>
+            </form>
+
+            <!-- Blood Bank Registration Form -->
+            <form id="bloodbankForm" class="auth-form registration-form">
+                <h3><i class="fas fa-building"></i> Blood Bank Registration</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bb_name">Blood Bank Name *</label>
+                        <input type="text" id="bb_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bb_regNumber">Registration Number *</label>
+                        <input type="text" id="bb_regNumber" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bb_license">License Number *</label>
+                        <input type="text" id="bb_license" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bb_type">Blood Bank Type *</label>
+                        <select id="bb_type" required>
+                            <option value="">Select Type</option>
+                            <option value="Government">Government</option>
+                            <option value="Private">Private</option>
+                            <option value="Red Cross">Red Cross</option>
+                            <option value="Hospital-based">Hospital-based</option>
+                            <option value="Mobile">Mobile</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bb_email">Email Address *</label>
+                        <input type="email" id="bb_email" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="bb_password">Password *</label>
+                        <input type="password" id="bb_password" required minlength="6" autocomplete="new-password">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bb_phone">Phone *</label>
+                        <input type="tel" id="bb_phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bb_emergencyPhone">Emergency Phone</label>
+                        <input type="tel" id="bb_emergencyPhone">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bb_street">Street Address *</label>
+                    <input type="text" id="bb_street" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bb_city">City *</label>
+                        <input type="text" id="bb_city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bb_state">State *</label>
+                        <input type="text" id="bb_state" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bb_pincode">Pincode *</label>
+                        <input type="text" id="bb_pincode" required pattern="[0-9]{6}">
+                    </div>
+                    <div class="form-group">
+                        <label for="bb_contactPerson">Contact Person *</label>
+                        <input type="text" id="bb_contactPerson" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="bb_24x7">
+                        Available 24x7
+                    </label>
+                </div>
+
+                <div class="alert alert-error" id="bb_error" style="display: none;"></div>
+                <div class="alert alert-success" id="bb_success" style="display: none;"></div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-building"></i> Register Blood Bank
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="/login">Login here</a></p>
+                <p><a href="/">Back to Home</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/register.js"></script>
+</body>
+</html>

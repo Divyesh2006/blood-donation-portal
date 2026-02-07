@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard - Blood Donation Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/chatbot.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-heartbeat"></i>
+            <span>BloodConnect</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+            <a href="#profile" class="nav-link" data-section="profile">
+                <i class="fas fa-user"></i> My Profile
+            </a>
+            <a href="#availability" class="nav-link" data-section="availability">
+                <i class="fas fa-toggle-on"></i> Availability
+            </a>
+            <a href="#requests" class="nav-link" data-section="requests">
+                <i class="fas fa-hand-holding-medical"></i> Blood Requests
+            </a>
+            <a href="#camps" class="nav-link" data-section="camps">
+                <i class="fas fa-campground"></i> Donation Camps
+            </a>
+            <a href="#history" class="nav-link" data-section="history">
+                <i class="fas fa-history"></i> Donation History
+            </a>
+            <a href="#certificates" class="nav-link" data-section="certificates">
+                <i class="fas fa-certificate"></i> My Certificates
+            </a>
+            <a href="#statistics" class="nav-link" data-section="statistics">
+                <i class="fas fa-chart-bar"></i> Statistics
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>Donor Dashboard</h1>
+                <p id="welcomeMessage">Welcome back, <span id="donorName"></span>!</p>
+            </div>
+            <div class="header-right">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationCount">0</span>
+                </div>
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="content-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalDonations">0</h3>
+                        <p>Total Donations</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="livesImpacted">0</h3>
+                        <p>Lives Impacted</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="lastDonation">Never</h3>
+                        <p>Last Donation</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="bloodGroup">-</h3>
+                        <p>Blood Group</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Eligibility Calculator -->
+            <div class="eligibility-card">
+                <div class="eligibility-header">
+                    <div class="eligibility-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="eligibility-title">
+                        <h2>Next Donation Eligibility</h2>
+                        <p id="eligibilitySubtitle">Check when you can donate next</p>
+                    </div>
+                </div>
+                <div class="eligibility-content">
+                    <div class="eligibility-status" id="eligibilityStatus">
+                        <div class="status-indicator" id="statusIndicator">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="status-text">
+                            <h3 id="statusTitle">Checking...</h3>
+                            <p id="statusMessage">Calculating your eligibility...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="eligibility-timeline" id="eligibilityTimeline">
+                        <div class="timeline-bar">
+                            <div class="timeline-progress" id="timelineProgress"></div>
+                            <div class="timeline-marker" id="timelineMarker">
+                                <span id="daysRemaining">-</span>
+                            </div>
+                        </div>
+                        <div class="timeline-labels">
+                            <span id="lastDonationDate">Last Donation</span>
+                            <span id="nextEligibleDate">Next Eligible Date</span>
+                        </div>
+                    </div>
+
+                    <div class="eligibility-info">
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <span><strong>Waiting Period:</strong> 90 days (3 months)</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-info-circle"></i>
+                            <span><strong>Why?</strong> Your body needs time to replenish blood cells and iron levels</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" id="findCampsBtn" style="display:none;">
+                        <i class="fas fa-search"></i> Find Donation Camps
+                    </button>
+                </div>
+            </div>
+
+            <!-- Availability Toggle -->
+            <div class="availability-card">
+                <div class="availability-header">
+                    <h2>Donation Availability</h2>
+                    <p>Let others know if you're ready to donate</p>
+                </div>
+                <div class="availability-controls">
+                    <div class="availability-toggle">
+                        <label class="switch">
+                            <input type="checkbox" id="availabilityToggle">
+                            <span class="slider"></span>
+                        </label>
+                        <div class="toggle-label">
+                            <span class="toggle-status" id="availabilityStatus">Not Available</span>
+                            <small>Toggle to change your availability status</small>
+                        </div>
+                    </div>
+                    <div class="emergency-toggle">
+                        <label class="switch">
+                            <input type="checkbox" id="emergencyToggle">
+                            <span class="slider"></span>
+                        </label>
+                        <div class="toggle-label">
+                            <span class="toggle-status" id="emergencyStatus">Emergency Off</span>
+                            <small>Available for emergency situations</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Requests -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-exclamation-circle"></i> Urgent Blood Requests</h2>
+                    <button class="btn btn-sm" onclick="loadBloodRequests()">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div id="urgentRequestsList" class="requests-list">
+                        <p class="text-center">Loading requests...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-user-edit"></i> Edit Profile</h2>
+                </div>
+                <div class="card-body">
+                    <form id="profileForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="profile_fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="profile_email" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="profile_phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Alternate Phone</label>
+                                <input type="tel" id="profile_alternatePhone">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Blood Group</label>
+                                <input type="text" id="profile_bloodGroup" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Weight (kg)</label>
+                                <input type="number" id="profile_weight" min="45" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" id="profile_city" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>State</label>
+                                <input type="text" id="profile_state" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Pincode</label>
+                                <input type="text" id="profile_pincode" required>
+                            </div>
+                        </div>
+
+                        <div class="alert" id="profileAlert" style="display: none;"></div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Availability Section -->
+        <section id="availability-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Manage Availability</h2>
+                </div>
+                <div class="card-body">
+                    <div class="availability-info">
+                        <div class="info-box">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <h3>About Availability Status</h3>
+                                <p>When you mark yourself as "Available", your profile will be visible to hospitals and blood banks looking for donors. You'll receive notifications when there's a matching blood request in your area.</p>
+                            </div>
+                        </div>
+
+                        <div class="availability-details">
+                            <h3>Current Status</h3>
+                            <div class="status-display">
+                                <div class="status-item">
+                                    <span>General Availability:</span>
+                                    <strong id="currentAvailability">Not Available</strong>
+                                </div>
+                                <div class="status-item">
+                                    <span>Emergency Availability:</span>
+                                    <strong id="currentEmergency">Not Available</strong>
+                                </div>
+                                <div class="status-item">
+                                    <span>Last Updated:</span>
+                                    <strong id="lastUpdated">-</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="eligibility-check">
+                            <h3>Donation Eligibility</h3>
+                            <ul id="eligibilityList">
+                                <li><i class="fas fa-check-circle"></i> Age: 18-65 years</li>
+                                <li><i class="fas fa-check-circle"></i> Weight: Minimum 45 kg</li>
+                                <li><i class="fas fa-check-circle"></i> Hemoglobin: Adequate levels</li>
+                                <li><i class="fas fa-info-circle"></i> Interval: 3 months since last donation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Requests Section -->
+        <section id="requests-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-hand-holding-medical"></i> Blood Requests Matching Your Profile</h2>
+                    <button class="btn btn-sm" onclick="loadMatchingRequests()">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div id="matchingRequestsList" class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Hospital/Location</th>
+                                    <th>Blood Group</th>
+                                    <th>Units Needed</th>
+                                    <th>Urgency</th>
+                                    <th>Required By</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="requestsTableBody">
+                                <tr>
+                                    <td colspan="7" class="text-center">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-history"></i> My Donation History</h2>
+                </div>
+                <div class="card-body">
+                    <div id="donationHistory" class="timeline">
+                        <p class="text-center">Loading donation history...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donation Camps Section -->
+        <section id="camps-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-campground"></i> Upcoming Donation Camps in Your City</h2>
+                </div>
+                <div class="card-body">
+                    <div id="donationCampsList" class="camps-grid">
+                        <p class="text-center">Loading donation camps...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificates Section -->
+        <section id="certificates-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-certificate"></i> My Certificates</h2>
+                </div>
+                <div class="card-body">
+                    <div id="certificatesList" class="certificates-grid">
+                        <p class="text-center">Loading certificates...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section id="statistics-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-chart-bar"></i> My Impact Statistics</h2>
+                </div>
+                <div class="card-body">
+                    <div class="stats-display">
+                        <div class="stat-item-large">
+                            <i class="fas fa-trophy"></i>
+                            <h3 id="stats_totalDonations">0</h3>
+                            <p>Total Donations</p>
+                        </div>
+                        <div class="stat-item-large">
+                            <i class="fas fa-heart"></i>
+                            <h3 id="stats_livesImpacted">0</h3>
+                            <p>Estimated Lives Saved</p>
+                        </div>
+                        <div class="stat-item-large">
+                            <i class="fas fa-calendar"></i>
+                            <h3 id="stats_memberSince">-</h3>
+                            <p>Member Since</p>
+                        </div>
+                    </div>
+
+                    <div class="achievement-section">
+                        <h3>Your Achievements</h3>
+                        <div class="achievements" id="achievementsList">
+                            <div class="achievement-badge">
+                                <i class="fas fa-award"></i>
+                                <span>First Time Donor</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Request Details Modal -->
+    <div id="requestModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Blood Request Details</h2>
+            <div id="requestDetails"></div>
+        </div>
+    </div>
+
+    <!-- Camp Details Modal -->
+    <div id="campModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close">&times;</span>
+            <h2>Donation Camp Details</h2>
+            <div id="campDetails"></div>
+        </div>
+    </div>
+
+    <!-- Certificate View Modal -->
+    <div id="certificateModal" class="modal">
+        <div class="modal-content certificate-modal">
+            <span class="close">&times;</span>
+            <div id="certificateView"></div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notificationToast" class="toast"></div>
+
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="/js/chatbot.js"></script>
+    <script src="/js/donor-dashboard.js"></script>
+</body>
+</html>

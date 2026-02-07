@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Blood Donation Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="fas fa-heartbeat"></i>
+                <h1>Welcome Back</h1>
+                <p>Login to access your dashboard</p>
+            </div>
+            
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="userType">
+                        <i class="fas fa-user-tag"></i> Login As
+                    </label>
+                    <select id="userType" name="userType" required>
+                        <option value="">Select User Type</option>
+                        <option value="donor">Donor</option>
+                        <option value="hospital">Hospital</option>
+                        <option value="bloodbank">Blood Bank</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+
+                <div class="alert alert-error" id="errorMessage" style="display: none;"></div>
+                <div class="alert alert-success" id="successMessage" style="display: none;"></div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="/register">Register here</a></p>
+                    <p><a href="/">Back to Home</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const userType = document.getElementById('userType').value;
+            
+            const errorMsg = document.getElementById('errorMessage');
+            const successMsg = document.getElementById('successMessage');
+            
+            errorMsg.style.display = 'none';
+            successMsg.style.display = 'none';
+            
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password, userType })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Store token and user info
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    localStorage.setItem('userType', userType);
+                    
+                    successMsg.textContent = 'Login successful! Redirecting...';
+                    successMsg.style.display = 'block';
+                    
+                    // Check if there was a redirect path saved
+                    const redirectPath = localStorage.getItem('redirectAfterLogin');
+                    if (redirectPath) {
+                        localStorage.removeItem('redirectAfterLogin');
+                        setTimeout(() => {
+                            window.location.href = redirectPath;
+                        }, 500);
+                        return;
+                    }
+                    
+                    // Default redirect based on user type
+                    setTimeout(() => {
+                        switch(userType) {
+                            case 'donor':
+                                window.location.href = '/donor-dashboard.html';
+                                break;
+                            case 'hospital':
+                                window.location.href = '/hospital-dashboard.html';
+                                break;
+                            case 'bloodbank':
+                                window.location.href = '/bloodbank-dashboard.html';
+                                break;
+                            case 'admin':
+                                window.location.href = '/admin-dashboard.html';
+                                break;
+                        }
+                    }, 500);
+                } else {
+                    // Check if it's a 401 error (invalid credentials)
+                    if (response.status === 401) {
+                        errorMsg.innerHTML = `<strong>Login Failed!</strong><br><br>
+                            <i class="fas fa-exclamation-triangle"></i> Invalid email or password.<br><br>
+                            <strong>Note:</strong> If the server was recently restarted, all accounts were deleted (in-memory database).<br>
+                            Please <a href="/register" style="color: #fff; text-decoration: underline;">register a new account</a> to continue.`;
+                    } else {
+                        errorMsg.textContent = data.message || 'Login failed';
+                    }
+                    errorMsg.style.display = 'block';
+                }
+            } catch (error) {
+                errorMsg.innerHTML = `<strong>Error:</strong> Unable to connect to the server.<br>
+                    Please check if the server is running and try again.`;
+                errorMsg.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

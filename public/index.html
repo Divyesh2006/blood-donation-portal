@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donation Portal - Save Lives</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>BloodConnect</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="/login" class="btn-login">Login</a></li>
+                <li><a href="/register" class="btn-register">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Save Lives Through Blood Donation</h1>
+            <p class="hero-subtitle">Connecting donors with those in urgent need. Every drop counts.</p>
+            <div class="hero-buttons">
+                <a href="/register" class="btn btn-primary">Become a Donor</a>
+                <a href="/login" class="btn btn-secondary">Request Blood</a>
+            </div>
+            <div class="blood-compatibility-hero">
+                <h2 class="compatibility-title">
+                    <i class="fas fa-heartbeat"></i> Blood Compatibility Chart
+                </h2>
+                
+                <div class="compatibility-compact">
+                    <!-- Universal Types -->
+                    <div class="universal-compact">
+                        <div class="blood-compact-card universal-gold">
+                            <div class="blood-compact-type">O-</div>
+                            <div class="compact-badge">Universal Donor</div>
+                            <div class="compact-info">Donates to: All</div>
+                        </div>
+                        
+                        <div class="blood-compact-card universal-blue">
+                            <div class="blood-compact-type">AB+</div>
+                            <div class="compact-badge">Universal Receiver</div>
+                            <div class="compact-info">Receives from: All</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Other Blood Types -->
+                    <div class="blood-compact-grid">
+                        <div class="blood-compact-card">
+                            <div class="blood-compact-type">O+</div>
+                            <div class="compact-details">
+                                <span class="compact-donate">→ O+, A+, B+, AB+</span>
+                                <span class="compact-receive">← O+, O-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="blood-compact-card">
+                            <div class="blood-compact-type">A-</div>
+                            <div class="compact-details">
+                                <span class="compact-donate">→ A+, A-, AB+, AB-</span>
+                                <span class="compact-receive">← A-, O-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="blood-compact-card">
+                            <div class="blood-compact-type">A+</div>
+                            <div class="compact-details">
+                                <span class="compact-donate">→ A+, AB+</span>
+                                <span class="compact-receive">← A+, A-, O+, O-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="blood-compact-card">
+                            <div class="blood-compact-type">B-</div>
+                            <div class="compact-details">
+                                <span class="compact-donate">→ B+, B-, AB+, AB-</span>
+                                <span class="compact-receive">← B-, O-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="blood-compact-card">
+                            <div class="blood-compact-type">B+</div>
+                            <div class="compact-details">
+                                <span class="compact-donate">→ B+, AB+</span>
+                                <span class="compact-receive">← B+, B-, O+, O-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="blood-compact-card">
+                            <div class="blood-compact-type">AB-</div>
+                            <div class="compact-details">
+                                <span class="compact-donate">→ AB+, AB-</span>
+                                <span class="compact-receive">← AB-, A-, B-, O-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About BloodConnect</h2>
+            <p class="section-subtitle">Bridging the gap between blood donors and those in need</p>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>In emergency situations, finding suitable blood donors quickly can mean the difference between life and death. BloodConnect is a comprehensive platform that directly links individual donors with hospitals, blood banks, and patients in urgent need.</p>
+                    <p>Our real-time matching system identifies suitable donors based on blood group, location, and availability, sending immediate notifications to ensure timely donations and save lives.</p>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-user-plus"></i>
+                    <h3>Easy Registration</h3>
+                    <p>Simple registration process for donors, hospitals, and blood banks</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Real-Time Matching</h3>
+                    <p>Instant matching of donors with blood requests based on multiple criteria</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bell"></i>
+                    <h3>Instant Notifications</h3>
+                    <p>Immediate alerts for urgent blood requirements and donation opportunities</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Location-Based</h3>
+                    <p>Find donors and blood banks in your vicinity</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-database"></i>
+                    <h3>Inventory Management</h3>
+                    <p>Blood banks can manage their inventory efficiently</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Analytics & Reports</h3>
+                    <p>Comprehensive dashboards and reporting for all users</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <h3>Emergency Hotline</h3>
+                    <p>1800-123-4567</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Us</h3>
+                    <p>support@bloodconnect.com</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <h3>Available 24/7</h3>
+                    <p>Round the clock support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BloodConnect</h3>
+                    <p>Saving lives through seamless blood donation coordination</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/login">Login</a></li>
+                        <li><a href="/register">Register</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-phone"></i> 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@bloodconnect.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BloodConnect. All rights reserved. Developed with ❤️ to save lives.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

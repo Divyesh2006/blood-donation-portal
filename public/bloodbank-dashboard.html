@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank Dashboard - Blood Donation Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/chatbot.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-heartbeat"></i>
+            <span>BloodConnect</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+            <a href="#profile" class="nav-link" data-section="profile">
+                <i class="fas fa-building"></i> Blood Bank Profile
+            </a>
+            <a href="#inventory" class="nav-link" data-section="inventory">
+                <i class="fas fa-boxes"></i> Blood Inventory
+            </a>
+            <a href="#requests" class="nav-link" data-section="requests">
+                <i class="fas fa-file-medical"></i> Blood Requests
+            </a>
+            <a href="#donors" class="nav-link" data-section="donors">
+                <i class="fas fa-users"></i> Registered Donors
+            </a>
+            <a href="#camps" class="nav-link" data-section="camps">
+                <i class="fas fa-campground"></i> Donation Camps
+            </a>
+            <a href="#statistics" class="nav-link" data-section="statistics">
+                <i class="fas fa-chart-bar"></i> Statistics
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>Blood Bank Dashboard</h1>
+                <p id="welcomeMessage">Welcome, <span id="bloodBankName"></span></p>
+            </div>
+            <div class="header-right">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationCount">0</span>
+                </div>
+                <div class="user-avatar">
+                    <i class="fas fa-hospital"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="content-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalUnits">0</h3>
+                        <p>Total Units Available</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="lowInventory">0</h3>
+                        <p>Low Inventory Alerts</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="registeredDonors">0</h3>
+                        <p>Registered Donors</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pendingRequests">0</h3>
+                        <p>Pending Requests</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Inventory Overview -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-tint"></i> Blood Inventory Overview</h2>
+                    <button class="btn btn-sm" onclick="navigateToSection('inventory')">
+                        <i class="fas fa-edit"></i> Manage Inventory
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div id="inventoryOverview" class="inventory-grid"></div>
+                </div>
+            </div>
+
+            <!-- Pending Requests -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-clock"></i> Pending Blood Requests</h2>
+                </div>
+                <div class="card-body">
+                    <div id="pendingRequestsList" class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Hospital</th>
+                                    <th>Blood Group</th>
+                                    <th>Units</th>
+                                    <th>Urgency</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pendingRequestsBody">
+                                <tr><td colspan="7" class="text-center">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-building"></i> Blood Bank Information</h2>
+                </div>
+                <div class="card-body">
+                    <form id="profileForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Blood Bank Name</label>
+                                <input type="text" id="profile_bloodBankName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Registration Number</label>
+                                <input type="text" id="profile_registrationNumber" readonly>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>License Number</label>
+                                <input type="text" id="profile_licenseNumber" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Blood Bank Type</label>
+                                <select id="profile_bloodBankType" required>
+                                    <option value="Government">Government</option>
+                                    <option value="Private">Private</option>
+                                    <option value="Red Cross">Red Cross</option>
+                                    <option value="Hospital-based">Hospital-based</option>
+                                    <option value="Mobile">Mobile</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="profile_phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Emergency Phone</label>
+                                <input type="tel" id="profile_emergencyPhone">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Street Address</label>
+                            <input type="text" id="profile_street" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="profile_city" required>
+                            </div>
+                            <div class="form-group">
+                                <label>State</label>
+                                <input type="text" id="profile_state" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="profile_is24x7">
+                                Available 24x7
+                            </label>
+                        </div>
+                        <div class="alert" id="profileAlert" style="display: none;"></div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inventory Section -->
+        <section id="inventory-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-boxes"></i> Manage Blood Inventory</h2>
+                </div>
+                <div class="card-body">
+                    <div class="inventory-management">
+                        <div class="blood-groups-grid">
+                            <div class="blood-group-item" data-group="A+">
+                                <h3>A+</h3>
+                                <input type="number" class="inventory-input" id="inv_A+" placeholder="Units" min="0">
+                                <button class="btn btn-sm" onclick="updateInventory('A+')">Update</button>
+                            </div>
+                            <div class="blood-group-item" data-group="A-">
+                                <h3>A-</h3>
+                                <input type="number" class="inventory-input" id="inv_A-" placeholder="Units" min="0">
+                                <button class="btn btn-sm" onclick="updateInventory('A-')">Update</button>
+                            </div>
+                            <div class="blood-group-item" data-group="B+">
+                                <h3>B+</h3>
+                                <input type="number" class="inventory-input" id="inv_B+" placeholder="Units" min="0">
+                                <button class="btn btn-sm" onclick="updateInventory('B+')">Update</button>
+                            </div>
+                            <div class="blood-group-item" data-group="B-">
+                                <h3>B-</h3>
+                                <input type="number" class="inventory-input" id="inv_B-" placeholder="Units" min="0">
+                                <button class="btn btn-sm" onclick="updateInventory('B-')">Update</button>
+                            </div>
+                            <div class="blood-group-item" data-group="AB+">
+                                <h3>AB+</h3>
+                                <input type="number" class="inventory-input" id="inv_AB+" placeholder="Units" min="0">
+                                <button class="btn btn-sm" onclick="updateInventory('AB+')">Update</button>
+                            </div>
+                            <div class="blood-group-item" data-group="AB-">
+                                <h3>AB-</h3>
+                                <input type="number" class="inventory-input" id="inv_AB-" placeholder="Units" min="0">
+                                <button class="btn btn-sm" onclick="updateInventory('AB-')">Update</button>
+                            </div>
+                            <div class="blood-group-item" data-group="O+">
+                                <h3>O+</h3>
+                                <input type="number" class="inventory-input" id="inv_O+" placeholder="Units" min="0">
+                                <button class="btn btn-sm" onclick="updateInventory('O+')">Update</button>
+                            </div>
+                            <div class="blood-group-item" data-group="O-">
+                                <h3>O-</h3>
+                                <input type="number" class="inventory-input" id="inv_O-" placeholder="Units" min="0">
+                                <button class="btn btn-sm" onclick="updateInventory('O-')">Update</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Requests Section -->
+        <section id="requests-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-file-medical"></i> Blood Requests</h2>
+                    <button class="btn btn-sm" onclick="loadRequests()">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div id="requestsList" class="table-responsive"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donors Section -->
+        <section id="donors-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-users"></i> Registered Donors</h2>
+                </div>
+                <div class="card-body">
+                    <div id="donorsList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Camps Section -->
+        <section id="camps-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-campground"></i> Donation Camps</h2>
+                    <button class="btn btn-primary" onclick="showAddCampForm()">
+                        <i class="fas fa-plus"></i> Add New Camp
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div id="campForm" style="display: none;" class="mb-2">
+                        <form id="addCampForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Camp Name</label>
+                                    <input type="text" id="camp_name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <input type="text" id="camp_location" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Start Date</label>
+                                    <input type="datetime-local" id="camp_startDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>End Date</label>
+                                    <input type="datetime-local" id="camp_endDate" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Camp</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideCampForm()">Cancel</button>
+                        </form>
+                    </div>
+                    <div id="campsList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section id="statistics-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-chart-bar"></i> Blood Bank Statistics</h2>
+                </div>
+                <div class="card-body">
+                    <div class="stats-display">
+                        <div class="stat-item-large">
+                            <i class="fas fa-download"></i>
+                            <h3 id="stats_collections">0</h3>
+                            <p>Total Collections</p>
+                        </div>
+                        <div class="stat-item-large">
+                            <i class="fas fa-upload"></i>
+                            <h3 id="stats_distributions">0</h3>
+                            <p>Total Distributions</p>
+                        </div>
+                        <div class="stat-item-large">
+                            <i class="fas fa-hospital"></i>
+                            <h3 id="stats_partners">0</h3>
+                            <p>Partner Hospitals</p>
+                        </div>
+                        <div class="stat-item-large">
+                            <i class="fas fa-campground"></i>
+                            <h3 id="stats_camps">0</h3>
+                            <p>Upcoming Camps</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="notificationToast" class="toast"></div>
+
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="/js/chatbot.js"></script>
+    <script src="/js/bloodbank-dashboard.js"></script>
+</body>
+</html>
